@@ -26,3 +26,11 @@ Thumbs.db
 
 # Local configuration
 application/src/main/resources/application-local.properties
+
+# Terraform (state and local plugins must never be committed)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.backup
+insureme-dev-plan.txt
