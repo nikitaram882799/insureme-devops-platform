@@ -33,8 +33,8 @@ resource "aws_db_instance" "this" {
   backup_retention_period    = 7
   auto_minor_version_upgrade = true
 
-  deletion_protection       = true
-  skip_final_snapshot       = false
+  deletion_protection       = false
+  skip_final_snapshot       = true
   final_snapshot_identifier = "${var.project_name}-${var.environment}-postgres-final"
 
   tags = {
