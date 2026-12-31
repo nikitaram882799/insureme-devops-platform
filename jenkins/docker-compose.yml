@@ -1,0 +1,18 @@
+services:
+  jenkins:
+    build: .                          # builds jenkins/Dockerfile
+    container_name: insureme-jenkins
+    user: root                        # needed to use the mounted Docker socket (learning setup)
+    environment:
+      KUBECONFIG: /var/jenkins_home/.kube/config
+    restart: unless-stopped
+    ports:
+      - "8090:8080"                   # open http://localhost:8090
+      - "50000:50000"                 # agent port, not used yet
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./kubeconfig-local.yaml:/var/jenkins_home/.kube/config:ro
+
+volumes:
+  jenkins_home:

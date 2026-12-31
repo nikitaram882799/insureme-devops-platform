@@ -34,3 +34,6 @@ application/src/main/resources/application-local.properties
 *.tfplan
 *.backup
 insureme-dev-plan.txt
+
+# Jenkins local kubeconfig (contains credentials)
+jenkins/kubeconfig-local.yaml
